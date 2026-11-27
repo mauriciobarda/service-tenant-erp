@@ -25,4 +25,13 @@ _Goal: Create a runnable local environment with isolated database containers and
 - [x] Set up global and API container-level configurations for Prettier, ESLint and Typescript
 - [x] Write `compose.yaml` for local PostgreSQL containerization
 - [x] Initialize Prisma ORM, map out ERD constraints, and execute the initial migration
-- [] Build automated database seed scripts using Prisma Client to hydrate mock tenant data
+
+## Phase 2: Testing Foundation & Developer Data
+
+_Goal: Make database verification and local sample data repeatable without risking development data._
+
+- [ ] Add a PostgreSQL initialization SQL script, mounted into `/docker-entrypoint-initdb.d`, to create a dedicated test database on first initialization of a fresh data volume
+- [ ] Add a repeatable test setup that applies Prisma migrations to the test database
+- [ ] Configure Vitest and add fixtures and integration tests that verify the database constraints, including tenant-scoped foreign keys
+- [ ] Build an automated idempotent database seed script using Prisma Client to hydrate mock tenant data
+- [ ] Add and document the commands for migrating, testing, seeding, and resetting the corresponding databases
