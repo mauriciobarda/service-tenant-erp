@@ -1,0 +1,1 @@
+CREATE DATABASE service_tenant_erp_test;
