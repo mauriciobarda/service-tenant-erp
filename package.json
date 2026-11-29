@@ -7,7 +7,7 @@
     "doc": "docs"
   },
   "scripts": {
-    "setup-env": "cp .env.example .env && cp apps/api/.env.example apps/api/.env"
+    "setup-env": "cp -n .env.example .env"
   },
   "repository": {
     "type": "git",
