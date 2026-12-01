@@ -38,9 +38,9 @@ A multi-tenant Enterprise Resource Planning (ERP) platform designed for service-
    docker compose up -d
    ```
 
-4. **Apply migrations to your local development database:**
+4. **Apply migrations to your local development & test databases:**
    ```bash
-   pnpm --filter @service-tenant-erp/api exec prisma migrate dev
+   pnpm --filter @service-tenant-erp/api db:migrate:all
    ```
 
 ## System Architecture and Documentation

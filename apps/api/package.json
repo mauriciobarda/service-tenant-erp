@@ -2,6 +2,11 @@
   "name": "@service-tenant-erp/api",
   "version": "1.0.0",
   "type": "module",
+  "scripts": {
+    "db:migrate": "prisma migrate deploy",
+    "db:migrate:test": "NODE_ENV=test prisma migrate deploy",
+    "db:migrate:all": "pnpm db:migrate && pnpm db:migrate:test"
+  },
   "author": "Mauricio Barda",
   "devDependencies": {
     "prisma": "^7.10.0"
