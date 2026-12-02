@@ -40,10 +40,9 @@ export default defineConfig([
     }
   },
 
-  // Disable no-unpublished-import rule for Prisma api config file
-  // Solves: Prisma's `prisma/config` import incorrectly flagged as unpublished.
+  // Disable no-unpublished-import rule for ts config files
   {
-    files: ['apps/api/prisma7.config.ts'],
+    files: ['**/*.config.ts'],
     rules: {
       'n/no-unpublished-import': 'off'
     }
