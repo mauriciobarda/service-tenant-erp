@@ -84,6 +84,9 @@ apps/api/
 │   ├── schema.prisma
 │   ├── migrations/
 │   └── seed.ts
+├── tests/
+│   ├── unit/
+│   └── integration/
 ├── src/
 │   ├── config/
 │   │   └── env.ts                  # Runtime environment parsing via Zod
@@ -112,6 +115,8 @@ apps/api/
 │   └── server.ts
 ├── Dockerfile
 ├── eslint.config.js
+├── prisma7.config.ts
+├── vitest.config.ts
 └── tsconfig.json
 ```
 
