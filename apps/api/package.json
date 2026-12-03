@@ -5,7 +5,9 @@
   "scripts": {
     "db:migrate": "prisma migrate deploy",
     "db:migrate:test": "NODE_ENV=test prisma migrate deploy",
-    "db:migrate:all": "pnpm db:migrate && pnpm db:migrate:test"
+    "db:migrate:all": "pnpm db:migrate && pnpm db:migrate:test",
+    "test": "pnpm db:migrate:test && NODE_ENV=test vitest run",
+    "test:watch": "NODE_ENV=test vitest"
   },
   "author": "Mauricio Barda",
   "devDependencies": {

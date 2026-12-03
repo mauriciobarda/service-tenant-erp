@@ -5,6 +5,7 @@ import globals from 'globals'
 import tseslint from 'typescript-eslint'
 import security from 'eslint-plugin-security'
 import pluginN from 'eslint-plugin-n'
+import vitest from '@vitest/eslint-plugin'
 
 export default defineConfig([
   // Global ignores
@@ -37,6 +38,17 @@ export default defineConfig([
       ...pluginN.configs['recommended-module'].rules,
 
       'no-console': ['error', { allow: ['info', 'warn', 'error'] }]
+    }
+  },
+
+  // Vitest tests files
+  {
+    files: ['**/*.test.{ts,tsx}'],
+    plugins: {
+      vitest
+    },
+    rules: {
+      'n/no-unpublished-import': 'off'
     }
   },
 
