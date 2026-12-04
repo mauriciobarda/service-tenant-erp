@@ -85,6 +85,7 @@ apps/api/
 │   ├── migrations/
 │   └── seed.ts
 ├── tests/
+|   ├── fixtures/
 │   ├── unit/
 │   └── integration/
 ├── src/
