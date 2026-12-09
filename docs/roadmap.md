@@ -32,7 +32,7 @@ _Goal: Make database verification and local sample data repeatable without riski
 
 - [x] Add a PostgreSQL initialization SQL script, mounted into `/docker-entrypoint-initdb.d`, to create a dedicated test database on first initialization of a fresh data volume
 - [x] Add a repeatable test setup that applies Prisma migrations to the test database
-- [ ] Configure Vitest and add representative fixtures and integration tests for tenant-scoped foreign keys constraints
+- [x] Configure Vitest and add representative fixtures and integration tests for tenant-scoped foreign keys constraints
 - [ ] Add representative PostgreSQL integration tests for format and status consistency check constraints, lifecycle triggers, and partial unique indexes
 - [ ] Build an automated idempotent database seed script using Prisma Client to hydrate mock tenant data
 - [ ] Add and document the commands for migrating, testing, seeding, and resetting the corresponding databases
