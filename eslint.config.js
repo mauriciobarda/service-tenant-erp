@@ -41,14 +41,15 @@ export default defineConfig([
     }
   },
 
-  // Vitest tests files
+  // Vitest tests files and helpers
   {
-    files: ['**/*.test.{ts,tsx}'],
+    files: ['**/*.test.{ts,tsx}', '**/tests/helpers/*.ts'],
     plugins: {
       vitest
     },
     rules: {
-      'n/no-unpublished-import': 'off'
+      ...vitest.configs.recommended.rules,
+      'n/no-unpublished-import': ['error', { allowModules: ['vitest'] }]
     }
   },
 
