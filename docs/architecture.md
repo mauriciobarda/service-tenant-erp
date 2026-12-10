@@ -87,8 +87,9 @@ apps/api/
 ├── tests/
 │   ├── factories/
 │   ├── fixtures/
-│   ├── unit/
-│   └── integration/
+│   ├── helpers/
+│   ├── integration/
+│   └── unit/
 ├── src/
 │   ├── config/
 │   │   └── env.ts                  # Runtime environment parsing via Zod
