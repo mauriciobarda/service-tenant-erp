@@ -31,11 +31,17 @@ This document specifies the physical data relationships and core implementation 
 - **Non-Active Statuses Classification:**
   - `on_hold`: Project is paused. All tasks are filtered out of employee work queues, but the project can be reactivated at any time. Users can still create, update, or delete project's tasks, task assignments, expenses, or billable items.
   - `cancelled`: Project is discontinued. All tasks are filtered out of employee work queues, but the project can be reactivated at any time. Users cannot create, update, or delete project's tasks, task assignments, expenses, or billable items.
-  - `completed`: Project is finished. All tasks are filtered out of employee work queues, and the project cannot be reactivated.
+  - `completed`: Project is finished and cannot be reactivated. All tasks are filtered out of employee work queues, and users cannot create, update, or delete the project's tasks, task assignments, expenses, or billable items. A project can transition to completed only when every task is in a terminal state (`done` or `cancelled`), preventing unfinished work from becoming permanently locked.
 
 - **Terminal State Restrictions:** A `completed` status project must have a defined `actual_end_date` and cannot be reactivated to an Active state.
 
 - **Date Preservation In State Transitions:** When a project transitions to `on_hold`, `cancelled`, or `completed` all defined dates are preserved. When reactivating, the system automatically recalculates the project status based on the existing dates.
+
+### Task & Assignments Audit Trails
+
+- **Task Read-Only States:** Tasks in a `done` or `cancelled` status cannot be edited or deleted, preserving an accurate record of completed or discontinued work.
+
+- **Lifecycle and Immutability:** Task assignments may only be created or ended (by setting `unassignedAt`) while the parent project is not `cancelled` or `completed` and the parent task is `todo` or `in_progress`. Assignment records can never be deleted, preserving a complete historical audit trail of who worked on each task.
 
 ### Modeling Conventions
 
