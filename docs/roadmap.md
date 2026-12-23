@@ -34,7 +34,7 @@ _Goal: Make database verification and local sample data repeatable without riski
 - [x] Add a repeatable test setup that applies Prisma migrations to the test database
 - [x] Configure Vitest and add representative fixtures and integration tests for tenant-scoped foreign keys constraints
 - [x] Add representative PostgreSQL integration tests for format and status consistency check constraints, lifecycle triggers, and partial unique indexes
-- [ ] Enforce child-record write restrictions for cancelled and completed projects; add integration tests
+- [ ] Enforce child-record write restrictions for cancelled and completed projects & status immutability for completed projects; add integration tests
 - [ ] Enforce task status/completed_at consistency and read-only behaviour for done tasks; add integration tests
 - [ ] Build an automated idempotent database seed script using Prisma Client to hydrate mock tenant data
 - [ ] Add and document the commands for migrating, testing, seeding, and resetting the corresponding databases

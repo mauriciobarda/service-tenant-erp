@@ -33,7 +33,7 @@ This document specifies the physical data relationships and core implementation 
   - `cancelled`: Project is discontinued. All tasks are filtered out of employee work queues, but the project can be reactivated at any time. Users cannot create, update, or delete project's tasks, task assignments, expenses, or billable items.
   - `completed`: Project is finished and cannot be reactivated. All tasks are filtered out of employee work queues, and users cannot create, update, or delete the project's tasks, task assignments, expenses, or billable items. A project can transition to completed only when every task is in a terminal state (`done` or `cancelled`), preventing unfinished work from becoming permanently locked.
 
-- **Terminal State Restrictions:** A `completed` status project must have a defined `actual_end_date` and cannot be reactivated to an Active state.
+- **Terminal State Restrictions:** A `completed` status project must have an `actual_end_date`. Once completed, its status cannot transition to any other state.
 
 - **Date Preservation In State Transitions:** When a project transitions to `on_hold`, `cancelled`, or `completed` all defined dates are preserved. When reactivating, the system automatically recalculates the project status based on the existing dates.
 
