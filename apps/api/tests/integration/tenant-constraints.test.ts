@@ -8,6 +8,7 @@ import {
 } from '../factories/tenant.factory.ts'
 import { createCustomer } from '../factories/customer.factory.ts'
 import { createProject } from '../factories/project.factory.ts'
+import { POSTGRES_ERROR_CODES } from '../helpers/postgres-error-codes.ts'
 
 const { getClient } = setupTestDb()
 
@@ -72,7 +73,7 @@ describe('project tenant-scoped foreign keys', () => {
         managerMembershipId: managerMembershipA.id
       })
     ).rejects.toMatchObject({
-      code: '23503',
+      code: POSTGRES_ERROR_CODES.FOREIGN_KEY_VIOLATION,
       constraint: 'projects_organization_id_customer_id_fkey'
     })
   })
@@ -88,7 +89,7 @@ describe('project tenant-scoped foreign keys', () => {
         managerMembershipId: managerMembershipB.id
       })
     ).rejects.toMatchObject({
-      code: '23503',
+      code: POSTGRES_ERROR_CODES.FOREIGN_KEY_VIOLATION,
       constraint: 'projects_organization_id_manager_membership_id_fkey'
     })
   })

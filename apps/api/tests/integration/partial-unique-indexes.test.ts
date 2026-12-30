@@ -10,6 +10,7 @@ import { createCustomer } from '../factories/customer.factory.ts'
 import { createProject } from '../factories/project.factory.ts'
 import { createTask } from '../factories/task.factory.ts'
 import { createBillableItem } from '../factories/billing.factory.ts'
+import { POSTGRES_ERROR_CODES } from '../helpers/postgres-error-codes.ts'
 
 const { getClient } = setupTestDb()
 
@@ -63,7 +64,7 @@ describe('partial unique index constraints', () => {
         totalValueInCents: 75000n
       })
     ).rejects.toMatchObject({
-      code: '23505',
+      code: POSTGRES_ERROR_CODES.UNIQUE_VIOLATION,
       constraint: 'uq_billable_items_active_task'
     })
   })

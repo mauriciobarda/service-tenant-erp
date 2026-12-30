@@ -8,6 +8,7 @@ import {
 } from '../factories/tenant.factory.ts'
 import { createProject } from '../factories/project.factory.ts'
 import { createCustomer } from '../factories/customer.factory.ts'
+import { POSTGRES_ERROR_CODES } from '../helpers/postgres-error-codes.ts'
 
 const { getClient } = setupTestDb()
 
@@ -43,7 +44,7 @@ describe('organization slug format constraint', () => {
         slug: '#incorrect#slug#format#'
       })
     ).rejects.toMatchObject({
-      code: '23514',
+      code: POSTGRES_ERROR_CODES.CHECK_VIOLATION,
       constraint: 'organizations_slug_format_check'
     })
   })
@@ -97,7 +98,7 @@ describe('project status & dates consistency constraints', () => {
           actualEndDate
         })
       ).rejects.toMatchObject({
-        code: '23514',
+        code: POSTGRES_ERROR_CODES.CHECK_VIOLATION,
         constraint: 'projects_status_dates_consistency_check'
       })
     }

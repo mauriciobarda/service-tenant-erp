@@ -13,6 +13,7 @@ import {
   createBillableItemPortion,
   createInvoice
 } from '../factories/billing.factory.ts'
+import { POSTGRES_ERROR_CODES } from '../helpers/postgres-error-codes.ts'
 
 const { getClient } = setupTestDb()
 
@@ -65,7 +66,7 @@ describe('billable_item_portions lifecycle trigger constraints', () => {
         [600n, portion.id]
       )
     ).rejects.toMatchObject({
-      code: 'P0001',
+      code: POSTGRES_ERROR_CODES.RAISE_EXCEPTION,
       message: 'Portions are immutable once created and cannot be updated'
     })
   })
@@ -85,7 +86,7 @@ describe('billable_item_portions lifecycle trigger constraints', () => {
         invoiceId: invoice.id,
         amountInCents: 500n
       })
-    ).rejects.toMatchObject({ code: 'P0001' })
+    ).rejects.toMatchObject({ code: POSTGRES_ERROR_CODES.RAISE_EXCEPTION })
   })
 
   test('rejects deleting a portion from a sent invoice', async () => {
@@ -99,6 +100,6 @@ describe('billable_item_portions lifecycle trigger constraints', () => {
       client.query(`DELETE FROM billable_item_portions WHERE id = $1`, [
         portion.id
       ])
-    ).rejects.toMatchObject({ code: 'P0001' })
+    ).rejects.toMatchObject({ code: POSTGRES_ERROR_CODES.RAISE_EXCEPTION })
   })
 })
